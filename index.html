@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08051b" />
+    <title>Neon Dash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Neon Dash game canvas"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="audio-controls">
+        <button id="audio-toggle" aria-label="Mute audio">SOUND ON</button>
+        <label>MUSIC <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.4" /></label>
+        <label>SFX <input id="sfx-volume" type="range" min="0" max="1" step="0.05" value="0.65" /></label>
+      </div>
+
+      <section id="home" class="screen active">
+        <div class="hero">
+          <p class="eyebrow">THE NEON ARCADE</p>
+          <h1>NEON <span>DASH</span></h1>
+          <p class="subtitle">Jump, build, publish, repeat.</p>
+          <div class="menu-buttons">
+            <button data-screen="levels" class="primary">Play Levels</button>
+            <button data-screen="builder">Level Builder</button>
+            <button data-screen="community">Community Levels</button>
+            <div class="split-buttons"><button data-screen="profile">Profile</button><button data-screen="shop">Cosmetics Shop</button></div>
+            <button data-screen="quests">Neon Coin Quests</button>
+          </div>
+          <div id="account-summary" class="account-summary"></div>
+          <div id="home-stats" class="home-stats"></div>
+          <p class="control-hint">SPACE / CLICK / TAP jump &nbsp; | &nbsp; P pause &nbsp; | &nbsp; Q practice</p>
+          <button data-screen="auth" class="small">Sign In / Create Account</button>
+        </div>
+      </section>
+
+      <section id="levels" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Level Select</h2><p>1,201 progressive challenges that get harder and harder</p></div></header>
+        <div class="level-toolbar">
+          <input id="official-search" class="search-input" placeholder="Search level name or number..." />
+          <select id="difficulty-filter" aria-label="Filter difficulty">
+            <option value="">All difficulties</option>
+            <option>Easy</option><option>Normal</option><option>Hard</option><option>Insane</option>
+            <option>Extreme</option><option>Nightmare</option><option>Impossible</option><option>Legendary</option>
+          </select>
+          <select id="completion-filter" aria-label="Filter completion">
+            <option value="">All progress</option>
+            <option value="unfinished">Unfinished</option>
+            <option value="complete">Completed</option>
+          </select>
+          <button id="continue-level" class="primary">Continue</button>
+          <button id="random-level">Random Level</button>
+          <span id="level-results"></span>
+        </div>
+        <div id="level-grid" class="card-grid"></div>
+      </section>
+
+      <section id="community" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Community Levels</h2><p>Freshly published by players</p></div><input id="community-search" class="search-input" placeholder="Search title or creator..." /><button id="refresh-community">Refresh</button></header>
+        <div id="community-grid" class="card-grid"></div>
+      </section>
+
+      <section id="level-detail" class="screen panel-screen">
+        <header><button data-screen="community">Community</button><div><h2 id="detail-title">Level</h2><p id="detail-author"></p></div></header>
+        <div class="detail-layout">
+          <div class="detail-main">
+            <div id="detail-stats" class="stat-row"></div>
+            <div class="detail-actions">
+              <button id="detail-play" class="primary">Play</button>
+              <button id="detail-like">Like</button>
+              <button id="detail-dislike">Dislike</button>
+              <button id="detail-remix">Remix</button>
+              <button id="detail-edit" class="hidden">Edit Level</button>
+            </div>
+            <p id="detail-message" class="message"></p>
+          </div>
+          <aside class="comments-panel">
+            <h3>Comments</h3>
+            <small class="moderation-note">Comments are automatically moderated. Report anything that slips through.</small>
+            <div id="comments-list"></div>
+            <div class="comment-form"><input id="comment-input" maxlength="240" placeholder="Write a comment..." /><button id="post-comment">Post</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="builder" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Level Builder</h2><p>Paint, drag, test, and publish. Portals transform the player.</p></div></header>
+        <div class="builder-layout">
+          <aside class="builder-sidebar">
+            <label>Level title <input id="level-title" maxlength="30" value="My Neon Level" /></label>
+            <div id="edit-status" class="edit-status">New custom level</div>
+            <h3>Terrain</h3>
+          <div class="tool-picker">
+              <button class="tool active" data-tool="."><b>ER</b> Erase</button>
+              <button class="tool" data-tool="#"><b>BL</b> Block</button>
+              <button class="tool" data-tool="-"><b>SL</b> Slab</button>
+              <button class="tool" data-tool="T"><b>TS</b> Top Slab</button>
+              <button class="tool" data-tool="/"><b>/</b> Up Slope</button>
+              <button class="tool" data-tool="\"><b>\</b> Down Slope</button>
+              <button class="tool" data-tool="^"><b>SP</b> Spike</button>
+              <button class="tool" data-tool="X"><b>SW</b> Saw</button>
+              <button class="tool" data-tool="P"><b>JP</b> Jump Pad</button>
+              <button class="tool" data-tool="B"><b>BB</b> Bounce Block</button>
+              <button class="tool" data-tool="E"><b>END</b> Finish</button>
+              <button class="tool" data-tool="@"><b>TX</b> Text</button>
+            </div>
+            <h3>Transform Portals</h3>
+            <div class="tool-picker portals">
+              <button class="tool" data-tool="S"><b>SH</b> Ship</button>
+              <button class="tool" data-tool="C"><b>CU</b> Cube</button>
+              <button class="tool" data-tool="G"><b>GR</b> Gravity</button>
+              <button class="tool" data-tool="U"><b>UP</b> Gravity Up</button>
+              <button class="tool" data-tool="D"><b>DN</b> Gravity Down</button>
+              <button class="tool" data-tool="V"><b>SP</b> Speed</button>
+            </div>
+            <h3>Object Properties</h3>
+            <label>Text <input id="object-text" maxlength="80" value="NEON!" /></label>
+            <div class="action-row"><button id="rotate-left">Rotate -15°</button><button id="rotate-right">Rotate +15°</button></div>
+            <div class="action-row"><button id="scale-down">Scale -</button><button id="scale-up">Scale +</button></div>
+            <label>Scale <input id="object-scale" type="range" min="0.25" max="2" step="0.05" value="1" /><output id="scale-value">1.00x</output></label>
+            <div class="action-row"><button id="box-width-down">Box Width -</button><button id="box-width-up">Box Width +</button></div>
+            <label>Text Box Width <input id="box-width" type="range" min="1" max="12" step="0.5" value="3" /><output id="box-width-value">3 grids</output></label>
+            <div class="action-row"><button id="box-height-down">Box Height -</button><button id="box-height-up">Box Height +</button></div>
+            <label>Text Box Height <input id="box-height" type="range" min="0.5" max="6" step="0.5" value="1.5" /><output id="box-height-value">1.5 grids</output></label>
+            <label>Custom Level Gravity <input id="level-gravity" type="range" min="0.35" max="2.5" step="0.05" value="1" /><output id="gravity-value">1.00x</output></label>
+            <div class="builder-actions">
+              <button id="test-level" class="primary">Test Level</button>
+              <button id="publish-level">Publish</button>
+              <div class="action-row"><button id="undo-level">Undo</button><button id="redo-level">Redo</button></div>
+              <button id="save-draft">Save Draft</button>
+              <button id="clear-level">Clear All</button>
+            </div>
+            <p id="builder-message" class="message"></p>
+          </aside>
+          <div class="builder-canvas-wrap">
+            <div class="builder-ruler">START <span>Scroll right forever. Place a Finish block wherever the level should end.</span> EXPANDS</div>
+            <div id="builder-status" class="builder-status"></div>
+            <div id="builder-grid" class="builder-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Player Profile</h2><p>Bio, friends, and creator identity</p></div></header>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div id="profile-avatar" class="profile-avatar"></div>
+            <h2 id="profile-name">Guest</h2>
+            <p id="profile-coins">0 Neon Coins</p>
+            <label>Bio <textarea id="profile-bio" maxlength="160" placeholder="Tell the neon world about yourself..."></textarea></label>
+            <button id="save-profile" class="primary">Save Profile</button>
+            <p id="profile-message" class="message"></p>
+          </div>
+          <div class="friends-panel">
+            <h3>Find Players</h3>
+            <div class="comment-form"><input id="player-search" placeholder="Search usernames..." /><button id="search-players">Search</button></div>
+            <div id="player-results" class="people-list"></div>
+            <h3>Friends</h3>
+            <div id="friends-list" class="people-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Cosmetics Shop</h2><p>Collect body skins, hats, and sunglasses. Body shapes have distinct invisible hitboxes.</p></div><strong id="shop-coins">0 Neon Coins</strong></header>
+        <div id="shop-grid" class="shop-grid"></div>
+        <p id="shop-message" class="message"></p>
+      </section>
+
+      <section id="quests" class="screen panel-screen">
+        <header><button data-home>Home</button><div><h2>Neon Coin Quests</h2><p>Complete challenges and claim coin rewards</p></div><strong id="quest-coins">0 Neon Coins</strong></header>
+        <div id="quest-grid" class="quest-grid"></div>
+        <p id="quest-message" class="message"></p>
+      </section>
+
+      <section id="auth" class="screen auth-screen">
+        <div class="auth-card">
+          <button data-home class="corner">Home</button>
+          <h2>Player Account</h2>
+          <p>Progress and published levels are saved to your account.</p>
+          <p id="backend-status" class="backend-status">Checking backend...</p>
+          <label>Username <input id="username" maxlength="20" autocomplete="username" /></label>
+          <label>Password <input id="password" type="password" maxlength="72" autocomplete="current-password" /></label>
+          <div class="auth-actions"><button id="login" class="primary">Sign In</button><button id="register">Create Account</button></div>
+          <p id="auth-message" class="message"></p>
+        </div>
+      </section>
+
+      <div id="game-controls" class="game-controls hidden">
+        <button id="home-button">Return to Home</button>
+        <button id="pause-button">Pause</button>
+        <button id="retry-button">Retry</button>
+        <button id="practice-button">Practice: Off</button>
+        <span id="playing-title"></span>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
