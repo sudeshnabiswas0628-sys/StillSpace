@@ -1,0 +1,104 @@
+.notes-layout {
+  display: flex;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.notes-sidebar {
+  width: 250px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.filter-group {
+  margin-bottom: 16px;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.filter-group label:hover {
+  color: var(--text-primary);
+}
+
+.filter-group input {
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 8px;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tag:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.notes-list-container {
+  flex: 1;
+}
+
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.folder-tree {
+  width: 250px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.folder-item {
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.folder-item:hover {
+  color: var(--text-primary);
+}
+
+.folder-item.active {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.folder-item-toggle {
+  width: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vault-content {
+  flex: 1;
+}

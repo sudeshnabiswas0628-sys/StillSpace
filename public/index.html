@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>StillSpace - Unified Note Taking</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/editor.css">
+  <link rel="stylesheet" href="/styles/sidebar.css">
+</head>
+<body>
+  <div id="root" class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">⚡ StillSpace</h1>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" title="Dashboard">
+          <span class="icon">📊</span>
+          <span class="label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="notes" title="All Notes">
+          <span class="icon">📝</span>
+          <span class="label">Notes</span>
+        </button>
+        <button class="nav-item" data-view="graph" title="Knowledge Graph">
+          <span class="icon">🔗</span>
+          <span class="label">Graph</span>
+        </button>
+        <button class="nav-item" data-view="vault" title="Vault">
+          <span class="icon">🗂️</span>
+          <span class="label">Vault</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Settings">
+          <span class="icon">⚙️</span>
+          <span class="label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="new-note" class="btn-primary" title="Create new note">
+          <span class="icon">➕</span>
+          <span>New Note</span>
+        </button>
+        <div class="user-profile">
+          <div class="avatar" id="user-avatar">U</div>
+          <div class="user-info">
+            <p id="user-name">Guest</p>
+            <button id="logout" class="logout-btn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="breadcrumb-search">
+          <input type="text" id="global-search" placeholder="🔍 Search notes..." class="search-input">
+        </div>
+        <div class="top-bar-actions">
+          <button id="sync-btn" class="icon-btn" title="Sync">
+            <span>🔄</span>
+          </button>
+          <button id="share-btn" class="icon-btn" title="Share">
+            <span>📤</span>
+          </button>
+          <button id="export-btn" class="icon-btn" title="Export">
+            <span>📥</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="views-container">
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view active">
+          <div class="dashboard-grid">
+            <div class="dashboard-card recent-notes">
+              <h2>Recent Notes</h2>
+              <div id="recent-notes-list" class="notes-list"></div>
+            </div>
+            <div class="dashboard-card statistics">
+              <h2>Statistics</h2>
+              <div id="stats-container">
+                <div class="stat-item">
+                  <span class="stat-label">Total Notes</span>
+                  <span class="stat-value" id="total-notes">0</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Today</span>
+                  <span class="stat-value" id="today-count">0</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">This Week</span>
+                  <span class="stat-value" id="week-count">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="dashboard-card quick-actions">
+              <h2>Quick Actions</h2>
+              <button class="action-btn" id="quick-task">📌 Create Task</button>
+              <button class="action-btn" id="quick-template">📋 Use Template</button>
+              <button class="action-btn" id="quick-web">🔗 Web Clipper</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notes View -->
+        <section id="notes-view" class="view">
+          <div class="notes-layout">
+            <div class="notes-sidebar">
+              <div class="filter-group">
+                <label>
+                  <input type="checkbox" class="filter-checkbox" data-filter="all" checked>
+                  All Notes
+                </label>
+                <label>
+                  <input type="checkbox" class="filter-checkbox" data-filter="today">
+                  Today
+                </label>
+                <label>
+                  <input type="checkbox" class="filter-checkbox" data-filter="favorites">
+                  Favorites
+                </label>
+                <label>
+                  <input type="checkbox" class="filter-checkbox" data-filter="archived">
+                  Archived
+                </label>
+              </div>
+              <div class="tags-container" id="tags-container"></div>
+            </div>
+            <div class="notes-list-container">
+              <div id="notes-list" class="notes-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editor View -->
+        <section id="editor-view" class="view editor-fullscreen" style="display: none;">
+          <div class="editor-header">
+            <input type="text" id="note-title" class="note-title-input" placeholder="Untitled Note">
+            <div class="editor-actions">
+              <button id="editor-save" class="btn-primary" title="Save">💾 Save</button>
+              <button id="editor-preview" class="btn-secondary" title="Preview">👁️ Preview</button>
+              <button id="editor-close" class="btn-secondary" title="Close">✕ Close</button>
+            </div>
+          </div>
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="bold" title="Bold"><b>B</b></button>
+              <button class="toolbar-btn" data-command="italic" title="Italic"><i>I</i></button>
+              <button class="toolbar-btn" data-command="underline" title="Underline"><u>U</u></button>
+              <button class="toolbar-btn" data-command="strikethrough" title="Strike"><s>S</s></button>
+            </div>
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="heading1" title="Heading 1">H1</button>
+              <button class="toolbar-btn" data-command="heading2" title="Heading 2">H2</button>
+              <button class="toolbar-btn" data-command="heading3" title="Heading 3">H3</button>
+            </div>
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="bulletList" title="Bullet List">•</button>
+              <button class="toolbar-btn" data-command="orderedList" title="Ordered List">1.</button>
+              <button class="toolbar-btn" data-command="codeBlock" title="Code Block">&lt;&gt;</button>
+              <button class="toolbar-btn" data-command="blockquote" title="Quote">"</button>
+            </div>
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="link" title="Insert Link">🔗</button>
+              <button class="toolbar-btn" data-command="image" title="Insert Image">🖼️</button>
+              <button class="toolbar-btn" data-command="table" title="Insert Table">📊</button>
+            </div>
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="undo" title="Undo">↶</button>
+              <button class="toolbar-btn" data-command="redo" title="Redo">↷</button>
+            </div>
+          </div>
+          <div id="editor" class="editor-content"></div>
+          <div class="editor-footer">
+            <div class="note-meta">
+              <span id="word-count">0 words</span>
+              <span id="char-count">0 characters</span>
+              <span id="last-saved">Not saved</span>
+            </div>
+            <div class="note-properties">
+              <input type="text" id="note-tags" placeholder="Add tags..." class="tags-input">
+              <label class="checkbox-label">
+                <input type="checkbox" id="note-favorite">
+                <span>Favorite</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Graph View -->
+        <section id="graph-view" class="view">
+          <div id="graph-container" class="graph-container"></div>
+          <div class="graph-info" id="graph-info"></div>
+        </section>
+
+        <!-- Vault View -->
+        <section id="vault-view" class="view">
+          <div class="vault-container">
+            <div class="folder-tree" id="folder-tree"></div>
+            <div class="vault-content" id="vault-content"></div>
+          </div>
+        </section>
+
+        <!-- Settings View -->
+        <section id="settings-view" class="view">
+          <div class="settings-container">
+            <h2>Settings</h2>
+            <div class="settings-section">
+              <h3>Appearance</h3>
+              <label class="setting-item">
+                <span>Dark Mode</span>
+                <input type="checkbox" id="setting-dark-mode" checked>
+              </label>
+              <label class="setting-item">
+                <span>Font Size</span>
+                <select id="setting-font-size">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </label>
+            </div>
+            <div class="settings-section">
+              <h3>Behavior</h3>
+              <label class="setting-item">
+                <span>Auto-save</span>
+                <input type="checkbox" id="setting-autosave" checked>
+              </label>
+              <label class="setting-item">
+                <span>Link Preview</span>
+                <input type="checkbox" id="setting-link-preview" checked>
+              </label>
+            </div>
+            <div class="settings-section">
+              <h3>Data</h3>
+              <button class="btn-secondary" id="export-data">📥 Export All Notes</button>
+              <button class="btn-secondary" id="import-data">📤 Import Notes</button>
+              <button class="btn-danger" id="clear-data">🗑️ Clear All Data</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal-container"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
